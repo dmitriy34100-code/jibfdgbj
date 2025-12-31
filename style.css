@@ -1,0 +1,57 @@
+:root {
+    --bg: #0b0f1a;
+    --grid-bg: #1a1f2e;
+    --cell-empty: #2d3548;
+    --text: #ffffff;
+}
+
+body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Inter', sans-serif; display: flex;
+    justify-content: center; align-items: center; height: 100vh; overflow: hidden;
+}
+
+.overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center; z-index: 100;
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.05); backdrop-filter: blur(15px);
+    padding: 40px; border-radius: 30px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.btn-main {
+    background: #6366f1; color: white; border: none;
+    padding: 15px 40px; font-size: 1.2rem; font-weight: bold;
+    border-radius: 15px; cursor: pointer; transition: 0.3s;
+}
+
+.btn-main:hover { background: #4f46e5; transform: translateY(-2px); }
+
+#game-container { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+
+.score-container { font-size: 2rem; font-weight: 800; color: #818cf8; }
+
+.grid {
+    display: grid; grid-template-columns: repeat(8, 45px);
+    grid-template-rows: repeat(8, 45px); gap: 5px;
+    background: var(--grid-bg); padding: 10px; border-radius: 15px;
+}
+
+.cell { width: 45px; height: 45px; background: var(--cell-empty); border-radius: 6px; }
+
+/* Цвета для блоков */
+.color-1 { background: #ef4444 !important; } /* Красный */
+.color-2 { background: #10b981 !important; } /* Зеленый */
+.color-3 { background: #3b82f6 !important; } /* Синий */
+.color-4 { background: #f59e0b !important; } /* Оранжевый */
+.color-5 { background: #a855f7 !important; } /* Фиолетовый */
+
+.shapes-shelf { display: flex; gap: 30px; min-height: 150px; align-items: center; }
+
+.shape-preview { display: grid; gap: 3px; cursor: grab; }
+.shape-preview:active { cursor: grabbing; }
+
+.hidden { display: none !important; }
